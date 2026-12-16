@@ -1,0 +1,14 @@
+{
+  "salida": "ejemplo.mp4",
+  "formato": "9:16",
+  "escenas": [
+    {"foto": "farol.jpg", "segundos": 4, "movimiento": "acercar", "foco": [0.49, 0.45],
+     "encender": {"punto": [0.49, 0.39], "radio": 0.5, "en": 1.0},
+     "textos": [{"texto": "Así cambia un ambiente", "lugar": "abajo", "en": 1.2}]},
+    {"foto": "farol.jpg", "segundos": 3.4, "movimiento": "subir", "foco": [0.49, 0.3],
+     "encender": {"punto": [0.49, 0.39], "radio": 0.5, "en": -1},
+     "textos": [{"texto": "Farol CO 601", "lugar": "abajo", "en": 0.2, "hasta": 1.7},
+                {"texto": "Hierro y vidrio, 38 cm de alto", "tipo": "dato", "lugar": "abajo", "en": 1.7}]}
+  ],
+  "cierre": {"texto": "vintagelamps.com.ar", "segundos": 2.5}
+}

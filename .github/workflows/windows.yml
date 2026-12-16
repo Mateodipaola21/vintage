@@ -1,0 +1,33 @@
+name: Prueba en Windows
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  instalar:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar dos veces (la segunda es una actualización)
+        shell: cmd
+        run: |
+          call INSTALAR.bat /auto || exit /b 1
+          echo prueba>>"%USERPROFILE%\vintage-contenido\aprendido.md"
+          call INSTALAR.bat /auto || exit /b 1
+          findstr prueba "%USERPROFILE%\vintage-contenido\aprendido.md" || exit /b 1
+      - name: Armar un video en una carpeta con espacios y acentos
+        shell: pwsh
+        run: |
+          $h = "$env:USERPROFILE\.claude\skills\vintage\herramientas"
+          $d = "$env:USERPROFILE\vintage-contenido\Prueba de iluminación"
+          Copy-Item ejemplo $d -Recurse
+          py -3 "$h\animar.py" "$d\plan.json" --prueba; if ($LASTEXITCODE) { exit 1 }
+          py -3 "$h\revisar.py" "$d\ejemplo-prueba.mp4"; if ($LASTEXITCODE) { exit 1 }
+          py -3 "$h\producto.py" buscar farol; if ($LASTEXITCODE) { exit 1 }
+          Copy-Item "$d\ejemplo-prueba*" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: ejemplo-prueba*
